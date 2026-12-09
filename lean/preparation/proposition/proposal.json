@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix $p$ with $\\log_3 2 < p < 1$.",
+      "id": "parameter-range",
+      "lean_fragment": "∀ (p : I), 0 < (p : ℝ) → (p : ℝ) < 1 → Real.log 2 / Real.log 3 < (p : ℝ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form a random subset $S$ of the positive integers by including each positive integer independently with probability $p$.",
+      "id": "independent-site-law",
+      "lean_fragment": "abbrev VasilyevQuestion78.Positive := {x : ℕ // 0 < x}\n\n/-- Each positive integer receives a single independent Bernoulli label. -/\nnoncomputable def VasilyevQuestion78.siteLaw (p : I) :\n    Measure (VasilyevQuestion78.Positive → Bool) :=\n  Measure.infinitePi (fun _ : VasilyevQuestion78.Positive => bernoulliMeasure true false p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T_S(x)=\\begin{cases}\n\\lceil 3x/2\\rceil & x\\in S,\\\\\n\\lceil x/2\\rceil & x\\notin S.\n\\end{cases}",
+      "id": "ceiling-map",
+      "lean_fragment": "  refine ⟨if x.val ∈ VasilyevQuestion78.upSites s then (3 * x.val + 1) / 2\n    else (x.val + 1) / 2, ?_⟩\n  have hx : 0 < x.val := x.property\n  split <;> omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sample $S$ determines the step at each vertex, including on repeated visits.",
+      "id": "fixed-site-labels",
+      "lean_fragment": "def VasilyevQuestion78.upSites (s : VasilyevQuestion78.Positive → Bool) : Set ℕ :=\n  {x | ∃ hx : 0 < x, s ⟨x, hx⟩ = true}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $T_S$ almost surely have a divergent orbit? Equivalently, is the event $\\{\\exists x\\ge 1:\\ \\lim_{n\\to\\infty}T_S^{\\,n}(x)=+\\infty\\}$ of probability one for every such $p$?",
+      "id": "almost-sure-existence",
+      "lean_fragment": "VasilyevQuestion78.siteLaw p {s | ∃ x : VasilyevQuestion78.Positive,\n      Tendsto (fun n => ((VasilyevQuestion78.upDownMap s)^[n] x).val) atTop atTop} = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-40836106951957d798ec8749b1c60c906d7590ee",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement models one Bernoulli label per positive integer and expresses the full probability-one existence claim for each admissible parameter.",
+      "credit": "Oleg Vasilyev posed Question 7.8 in arXiv:2611.20344v2, §7, page 33, dated 18 November 2026. TrureTuring supplies the affirmative formal solution in VasilyevRandomDivergence.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Vasilyev proves almost-sure boundedness below the Bernoulli threshold in Proposition 3.9(b). Question 7.8 asks for almost-sure existence of a divergent orbit above that threshold.",
+      "statement": "Fix $p$ with $\\log_3 2 < p < 1$. Form a random subset $S$ of the positive integers by including each positive integer independently with probability $p$. Define $T_S$ on positive integers by\n$$\nT_S(x)=\\begin{cases}\n\\lceil 3x/2\\rceil & x\\in S,\\\\\n\\lceil x/2\\rceil & x\\notin S.\n\\end{cases}\n$$\nDoes $T_S$ almost surely have a divergent orbit? Equivalently, is the event $\\{\\exists x\\ge 1:\\ \\lim_{n\\to\\infty}T_S^{\\,n}(x)=+\\infty\\}$ of probability one for every such $p$?",
+      "title": "Vasilyev’s Question 7.8 on divergent orbits of supercritical random up-down maps"
+    },
+    "zh": {
+      "contribution": "Lean 对每个正整数只抽取一个伯努利标签，并对每个符合范围的参数要求存在发散轨道的事件概率为一。",
+      "credit": "Oleg Vasilyev 于 2026 年 11 月 18 日的 arXiv:2611.20344v2 第 7 节第 33 页提出问题 7.8。TrureTuring 在提交 837f9c718ae0607cf45876459311ba4677717d22 中以 VasilyevRandomDivergence.result 给出肯定的形式解答。",
+      "motivation": "瓦西里耶夫在命题 3.9(b) 中证明了亚临界伯努利模型几乎必然有界。问题 7.8 询问超临界模型是否几乎必然存在发散轨道。",
+      "statement": "固定满足 $\\log_3 2 < p < 1$ 的实数 $p$。对每个正整数，以概率 $p$ 独立地将它纳入随机集合 $S$。在正整数上定义\n$$\nT_S(x)=\\begin{cases}\n\\lceil 3x/2\\rceil & x\\in S,\\\\\n\\lceil x/2\\rceil & x\\notin S.\n\\end{cases}\n$$\n$T_S$ 是否几乎必然存在一条发散轨道？也就是说，对每个这样的 $p$，事件 $\\{\\exists x\\ge 1:\\ \\lim_{n\\to\\infty}T_S^{\\,n}(x)=+\\infty\\}$ 的概率是否为一？",
+      "title": "瓦西里耶夫问题 7.8 关于超临界随机升降映射的发散轨道"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090513-F12A-VasilyevRandomDivergenceQuestion78",
+  "review_scope": {
+    "boundary_cases": "The strict hypotheses exclude the critical parameter and the degenerate endpoints. The down step fixes 1 and both ceiling steps preserve positive integers. Iteration includes time zero.",
+    "correspondence": {
+      "conclusion": "For each admissible parameter the probability of the set of samples admitting some positive start whose successive iterates tend to infinity equals one.",
+      "correspondence": "Associating a Boolean sample with its true-labelled set identifies the product law and, by induction on time, every Lean iterate with the corresponding paper iterate. The measured existential is pointwise in the sample. Natural atTop convergence means eventually crossing and staying above every finite bound.",
+      "definitions": "The positive subtype represents the paper’s vertices. A sample assigns one Boolean label to each vertex. True membership selects the upward ceiling and false membership selects the downward ceiling.",
+      "hypotheses": "The Bernoulli parameter is strictly between zero and one by Proposition 3.9(b) and strictly exceeds the threshold of Question 7.8. Distinct vertices have independent labels with common success probability p.",
+      "reviewer": "site-review-5jrA7C-RLp7oBiiyAovCG5REYXT1rAfBYD6vp7S0Hww",
+      "scope": "The frozen claim covers the complete supercritical question. Vasilyev proves the subcritical side in Proposition 3.9(b) and states a supercritical expectation. TrureTuring proves the supercritical existence claim in the fixed result, which also covers the all-up endpoint p = 1.",
+      "source_statement": "Oleg Vasilyev asks in §7, Question 7.8 on page 33, whether the random set of Proposition 3.9(b) with p greater than log base 3 of 2 almost surely gives a divergent orbit."
+    },
+    "dependencies": "Definition 1.1 and §1.1 supply the map and orbit limit. Proposition 3.9(b) supplies the Bernoulli model. The Lean statement uses real logarithms, Mathlib Bernoulli and product measures, natural ceiling division and filter convergence.",
+    "domains": "Question 7.8 uses a real probability parameter in the strictly supercritical open interval, Boolean labels indexed by positive integers, positive starting vertices and natural iteration times.",
+    "nonvacuity": "The parameter p = 3/4 satisfies the strict hypotheses since 2^4 < 3^3. Every admissible parameter defines a Bernoulli probability law on all positive vertices and the start 1 belongs to the domain.",
+    "preparer": "site-publication-40836106951957d798ec8749b1c60c906d7590ee",
+    "reviewer": "site-review-5jrA7C-RLp7oBiiyAovCG5REYXT1rAfBYD6vp7S0Hww",
+    "source_sha256": "c61e2f786af772e015fdfc6e34a478180bb07208eeec852178ca813590e3ccde",
+    "target_digest": "8f93437159b14d449cdb0852615a4edd5bd450c524dea13ab13bec268ea0f158"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleg Vasilyev"
+    ],
+    "locator": "§7, Question 7.8 under “Typical and periodic sets,” printed and PDF p. 33. Independent membership and the parameter range are in Proposition 3.9(b), p. 16. The map and divergent orbits are defined in §1.1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Oleg Vasilyev posed Question 7.8 and proved the subcritical boundedness result in Proposition 3.9(b). TrureTuring (The Omega Institute) formalized an affirmative answer in VasilyevRandomDivergence.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "40836106951957d798ec8749b1c60c906d7590ee",
+    "sha256": "c61e2f786af772e015fdfc6e34a478180bb07208eeec852178ca813590e3ccde"
+  },
+  "source_digest": "c61e2f786af772e015fdfc6e34a478180bb07208eeec852178ca813590e3ccde",
+  "sources": {
+    "README.md": {
+      "sha256": "c61e2f786af772e015fdfc6e34a478180bb07208eeec852178ca813590e3ccde"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Dynamics.PeriodicPts.Defs\nimport Mathlib.Probability.Distributions.Bernoulli\nimport Mathlib.Probability.Independence.InfinitePi\n\nopen Filter MeasureTheory ProbabilityTheory\nopen scoped Function unitInterval\n\n/-- The vertices of the up-down graph are the positive integers. -/\nabbrev VasilyevQuestion78.Positive := {x : ℕ // 0 < x}\n\n/-- Each positive integer receives a single independent Bernoulli label. -/\nnoncomputable def VasilyevQuestion78.siteLaw (p : I) :\n    Measure (VasilyevQuestion78.Positive → Bool) :=\n  Measure.infinitePi (fun _ : VasilyevQuestion78.Positive => bernoulliMeasure true false p)\n\n/-- The set of sites whose label selects the up step. -/\ndef VasilyevQuestion78.upSites (s : VasilyevQuestion78.Positive → Bool) : Set ℕ :=\n  {x | ∃ hx : 0 < x, s ⟨x, hx⟩ = true}\n\n/-- Vasilyev's two ceiling steps in natural-number division. -/\nnoncomputable def VasilyevQuestion78.upDownMap (s : VasilyevQuestion78.Positive → Bool)\n    (x : VasilyevQuestion78.Positive) : VasilyevQuestion78.Positive := by\n  classical\n  refine ⟨if x.val ∈ VasilyevQuestion78.upSites s then (3 * x.val + 1) / 2\n    else (x.val + 1) / 2, ?_⟩\n  have hx : 0 < x.val := x.property\n  split <;> omega\n\n/-- Vasilyev, arXiv:2611.20344v2, Question 7.8, with the range of Proposition 3.9(b). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : I), 0 < (p : ℝ) → (p : ℝ) < 1 → Real.log 2 / Real.log 3 < (p : ℝ) →\n    VasilyevQuestion78.siteLaw p {s | ∃ x : VasilyevQuestion78.Positive,\n      Tendsto (fun n => ((VasilyevQuestion78.upDownMap s)^[n] x).val) atTop atTop} = 1\n",
+    "state": "preparing",
+    "target_digest": "8f93437159b14d449cdb0852615a4edd5bd450c524dea13ab13bec268ea0f158"
+  },
+  "target_id": "proposition"
+}

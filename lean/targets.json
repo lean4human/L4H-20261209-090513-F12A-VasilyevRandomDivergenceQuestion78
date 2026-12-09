@@ -24,6 +24,30 @@
           "value": "命题 3.9(b) 证明了低于对数阈值时映射几乎必然有界。本题考察高于阈值时，在每个顶点始终沿用同一个随机标签的模型中，是否几乎必然有发散轨道。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict hypotheses exclude the critical parameter and the degenerate endpoints. The down step fixes 1 and both ceiling steps preserve positive integers. Iteration includes time zero.",
+        "correspondence": {
+          "conclusion": "For each admissible parameter the probability of the set of samples admitting some positive start whose successive iterates tend to infinity equals one.",
+          "correspondence": "Associating a Boolean sample with its true-labelled set identifies the product law and, by induction on time, every Lean iterate with the corresponding paper iterate. The measured existential is pointwise in the sample. Natural atTop convergence means eventually crossing and staying above every finite bound.",
+          "definitions": "The positive subtype represents the paper’s vertices. A sample assigns one Boolean label to each vertex. True membership selects the upward ceiling and false membership selects the downward ceiling.",
+          "hypotheses": "The Bernoulli parameter is strictly between zero and one by Proposition 3.9(b) and strictly exceeds the threshold of Question 7.8. Distinct vertices have independent labels with common success probability p.",
+          "reviewer": "site-review-5jrA7C-RLp7oBiiyAovCG5REYXT1rAfBYD6vp7S0Hww",
+          "scope": "The frozen claim covers the complete supercritical question. Vasilyev proves the subcritical side in Proposition 3.9(b) and states a supercritical expectation. TrureTuring proves the supercritical existence claim in the fixed result, which also covers the all-up endpoint p = 1.",
+          "source_statement": "Oleg Vasilyev asks in §7, Question 7.8 on page 33, whether the random set of Proposition 3.9(b) with p greater than log base 3 of 2 almost surely gives a divergent orbit."
+        },
+        "dependencies": "Definition 1.1 and §1.1 supply the map and orbit limit. Proposition 3.9(b) supplies the Bernoulli model. The Lean statement uses real logarithms, Mathlib Bernoulli and product measures, natural ceiling division and filter convergence.",
+        "domains": "Question 7.8 uses a real probability parameter in the strictly supercritical open interval, Boolean labels indexed by positive integers, positive starting vertices and natural iteration times.",
+        "evidence": {
+          "audit_sha256": "53a993dfe996655e2556c6d457a704f73ae6fa6f80d6bbcf40bae1704c8e4f3f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bcaf665e130b5a8ac783f00d2d7e78dda4bcfc964d1f686b942da3d9f4b191f7"
+        },
+        "nonvacuity": "The parameter p = 3/4 satisfies the strict hypotheses since 2^4 < 3^3. Every admissible parameter defines a Bernoulli probability law on all positive vertices and the start 1 belongs to the domain.",
+        "preparer": "site-publication-40836106951957d798ec8749b1c60c906d7590ee",
+        "reviewer": "site-review-5jrA7C-RLp7oBiiyAovCG5REYXT1rAfBYD6vp7S0Hww",
+        "source_sha256": "c61e2f786af772e015fdfc6e34a478180bb07208eeec852178ca813590e3ccde",
+        "target_digest": "8f93437159b14d449cdb0852615a4edd5bd450c524dea13ab13bec268ea0f158"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "40836106951957d798ec8749b1c60c906d7590ee",
         "sha256": "c61e2f786af772e015fdfc6e34a478180bb07208eeec852178ca813590e3ccde"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f93437159b14d449cdb0852615a4edd5bd450c524dea13ab13bec268ea0f158"
     }
   }

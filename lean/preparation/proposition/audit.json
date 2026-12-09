@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p = 0 and p = 1 fail the open interval conditions, and equality with the logarithmic threshold fails the supercritical condition.",
+      "clause": "parameter-range",
+      "conclusion": "The fixed-parameter probability-one claim is required for every p satisfying all three strict inequalities.",
+      "definitions": "I denotes the closed unit interval. Dividing Real.log 2 by Real.log 3 expresses the base-three logarithm of two.",
+      "dependencies": "The open range comes from §3.6, Proposition 3.9(b). Logarithm base change is valid because log 3 is positive.",
+      "hypotheses": "Proposition 3.9(b) gives 0 < p < 1. Question 7.8 adds the strict lower bound log base 3 of 2 < p.",
+      "nonvacuity": "The parameter 3/4 is admissible because 2^4 = 16 is less than 3^3 = 27.",
+      "quantifiers": "The universal p binder precedes the entire probability statement and ranges over each admissible real probability.",
+      "scope_and_credit": "The strict supercritical range belongs to Vasilyev’s Question 7.8. TrureTuring’s result also covers p = 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive subtype excludes zero and includes the vertex 1. Both labels have positive marginal probability throughout the open range.",
+      "clause": "independent-site-law",
+      "conclusion": "Membership of finitely many distinct vertices has the product of its Bernoulli marginal probabilities, as required by the paper's independent set model.",
+      "definitions": "Measure.infinitePi of the identical laws bernoulliMeasure true false p gives independent coordinates with true mass p.",
+      "dependencies": "Mathlib's Bernoulli and infinite product measure definitions implement the independent sampling introduced in Proposition 3.9(b).",
+      "hypotheses": "The model uses a common admissible p across the entire countable index set of positive vertices.",
+      "nonvacuity": "Every finite pattern of memberships has positive probability for interior p, by multiplying the corresponding powers of p and 1 minus p.",
+      "quantifiers": "Each positive natural number indexes exactly one coordinate in every sample of the probability law.",
+      "scope_and_credit": "The probability model is the one Vasilyev introduces on page 16 in Proposition 3.9(b).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 1 the up branch gives 2 and the down branch gives 1. At even positive x both numerators reduce under floor division to the exact halved value.",
+      "clause": "ceiling-map",
+      "conclusion": "The up branch implements U(x), the down branch implements D(x), and the positivity proof yields a positive output in both branches.",
+      "definitions": "The natural quotient (k + 1) / 2 equals the real ceiling of k/2 for even and odd k. Apply this with k = 3x or k = x.",
+      "dependencies": "The parity identities follow from Definition 1.1 and its algebraic explanation in §1.1 on page 2.",
+      "hypotheses": "The input x is positive. The membership test uses the set of true-labelled vertices for the sample s.",
+      "nonvacuity": "At x = 2 the up image is 3 and the down image is 1. Each branch occurs with positive marginal probability.",
+      "quantifiers": "For every sample s, the rule assigns an image to each positive vertex x and can be iterated on the same domain.",
+      "scope_and_credit": "This is Vasilyev’s positive-integer up-down map with a single division by two at every step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has no positivity witness. At the positive vertex 1 a false label yields the same down step on every visit.",
+      "clause": "fixed-site-labels",
+      "conclusion": "Repeated visits to any vertex use the same true or false label and therefore the same successor for that sample.",
+      "definitions": "The witness hx in upSites supplies the proof that x is positive. Proof irrelevance gives the same Boolean coordinate for any witness.",
+      "dependencies": "Definition 1.1 fixes the map once S is chosen. Proposition 3.9(b) gives independence across distinct vertices.",
+      "hypotheses": "The law supplies one sample function on the positive subtype, reused every time the map queries a vertex.",
+      "nonvacuity": "If vertex 1 is labelled false, its orbit stays at 1. This occurs with probability 1 minus p for each admissible p.",
+      "quantifiers": "For a given sample s, membership at every positive vertex is determined before choosing or iterating the starting point.",
+      "scope_and_credit": "Vasilyev describes deferred revelation before the first repeat on page 16. The target keeps the original site labels for the whole trajectory.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero gives the start. If an orbit repeats a vertex it becomes eventually periodic, hence fails the atTop limit.",
+      "clause": "almost-sure-existence",
+      "conclusion": "The target asserts that the measure of samples with at least one divergent orbit is one, the affirmative direction of Question 7.8.",
+      "definitions": "The iterate at time n is (upDownMap s)^[n] x. Tendsto atTop atTop on its natural values means exceeding each prescribed bound eventually.",
+      "dependencies": "Finite-step orbit values are measurable functions of the labels, and countable operations express convergence and the union over starting vertices.",
+      "hypotheses": "The event uses the single site law for each admissible p and the iterates from positive starts under the same sampled map.",
+      "nonvacuity": "For every p in the open range a false label at vertex 1 makes its own trajectory fail to diverge on a positive-measure event. The existential ranges over all positive starts.",
+      "quantifiers": "For each p the measure is taken over s with the existential start x inside the event. The permitted witness can vary with the sample.",
+      "scope_and_credit": "Vasilyev poses the existence question on page 33. The fixed TrureTuring result proves the same event has probability one under the same law.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bcaf665e130b5a8ac783f00d2d7e78dda4bcfc964d1f686b942da3d9f4b191f7",
+  "repository": "lean4human/L4H-20261209-090513-F12A-VasilyevRandomDivergenceQuestion78",
+  "reviewer_operation": "site-review-5jrA7C-RLp7oBiiyAovCG5REYXT1rAfBYD6vp7S0Hww",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 7.8 on page 33 invokes the random sets of Proposition 3.9(b) on page 16 and asks whether a divergent orbit exists almost surely when p exceeds log base 3 of 2. The frozen source retains the full open parameter range. Taking true labels as the membership set gives the same independent coordinates over all positive integers. Definition 1.1 gives the two ceiling steps and §1.1 defines divergence as tending to infinity. Natural division of k + 1 by 2 is the ceiling of k/2 for every natural k, so the Lean map and all its iterates agree pointwise with the paper. For a fixed start, the orbit limit event is a countable intersection of countable unions of countable intersections of measurable threshold events. Taking the countable union over positive starts gives the measured existence event. Its measure equals one exactly when the asserted almost-sure property holds for the chosen parameter, and the outer universal quantifier covers every such parameter.",
+  "source_digest": "c61e2f786af772e015fdfc6e34a478180bb07208eeec852178ca813590e3ccde",
+  "target_id": "proposition"
+}
