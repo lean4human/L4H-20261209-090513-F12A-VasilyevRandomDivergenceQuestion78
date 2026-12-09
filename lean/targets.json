@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090513-F12A-VasilyevRandomDivergenceQuestion78",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix $p$ with $\\log_3 2 < p < 1$. Form a random subset $S$ of the positive integers by including each positive integer independently with probability $p$. Define $T_S$ on positive integers by\n$$\nT_S(x)=\\begin{cases}\n\\lceil 3x/2\\rceil & x\\in S,\\\\\n\\lceil x/2\\rceil & x\\notin S.\n\\end{cases}\n$$\nDoes $T_S$ almost surely have a divergent orbit? Equivalently, is the event $\\{\\exists x\\ge 1:\\ \\lim_{n\\to\\infty}T_S^{\\,n}(x)=+\\infty\\}$ of probability one for every such $p$?",
+          "title": "Vasilyev’s Question 7.8 on divergent orbits of supercritical random up-down maps",
+          "value": "Proposition 3.9(b) proves almost-sure boundedness below the logarithmic threshold. This question asks what happens above it when each vertex keeps its sampled label for the entire orbit."
+        },
+        "zh": {
+          "statement": "固定满足 $\\log_3 2 < p < 1$ 的实数 $p$。对每个正整数，以概率 $p$ 独立地将它纳入随机集合 $S$。在正整数上定义\n$$\nT_S(x)=\\begin{cases}\n\\lceil 3x/2\\rceil & x\\in S,\\\\\n\\lceil x/2\\rceil & x\\notin S.\n\\end{cases}\n$$\n$T_S$ 是否几乎必然存在一条发散轨道？也就是说，对每个这样的 $p$，事件 $\\{\\exists x\\ge 1:\\ \\lim_{n\\to\\infty}T_S^{\\,n}(x)=+\\infty\\}$ 的概率是否为一？",
+          "title": "瓦西里耶夫问题 7.8 关于超临界随机升降映射的发散轨道",
+          "value": "命题 3.9(b) 证明了低于对数阈值时映射几乎必然有界。本题考察高于阈值时，在每个顶点始终沿用同一个随机标签的模型中，是否几乎必然有发散轨道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oleg Vasilyev"
+        ],
+        "locator": "§7, Question 7.8 under “Typical and periodic sets,” printed and PDF p. 33. Independent membership and the parameter range are in Proposition 3.9(b), p. 16. The map and divergent orbits are defined in §1.1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Oleg Vasilyev posed Question 7.8 and proved the subcritical boundedness result in Proposition 3.9(b). TrureTuring (The Omega Institute) formalized an affirmative answer in VasilyevRandomDivergence.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "40836106951957d798ec8749b1c60c906d7590ee",
+        "sha256": "c61e2f786af772e015fdfc6e34a478180bb07208eeec852178ca813590e3ccde"
+      },
+      "state": "preparing",
+      "target_digest": "8f93437159b14d449cdb0852615a4edd5bd450c524dea13ab13bec268ea0f158"
+    }
+  }
 }
